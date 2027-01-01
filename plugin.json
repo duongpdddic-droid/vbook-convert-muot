@@ -1,0 +1,20 @@
+{
+  "metadata": {
+    "name": "Convert mượt",
+    "author": "TruyenConvert",
+    "description": "Dịch convert Trung sang Việt ngay trên máy, không cần mạng"
+  },
+  "data": [
+    {
+      "name": "Convert mượt",
+      "author": "TruyenConvert",
+      "path": "https://raw.githubusercontent.com/duongpdddic-droid/vbook-convert-muot/main/plugin.zip",
+      "version": 1,
+      "source": "https://vbookapp.com",
+      "icon": "https://raw.githubusercontent.com/duongpdddic-droid/vbook-convert-muot/main/icon.png",
+      "description": "Dịch convert Trung sang Việt ngay trên máy: tách từ lại, chọn nghĩa và đảo trật tự câu, dùng từ điển có sẵn trong vBook. Không cần mạng, không dùng AI.",
+      "type": "translate",
+      "locale": "global"
+    }
+  ]
+}

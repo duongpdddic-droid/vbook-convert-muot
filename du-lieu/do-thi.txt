@@ -1,0 +1,6 @@
+# Xưng hô và từ thường dùng cho truyện đô thị, hiện đại (đè lên nghia.txt khi chọn kiểu này)
+我=tôi; 你=cậu; 他=anh ta; 她=cô ấy; 我们=chúng tôi; 你们=các cậu; 他们=bọn họ; 她们=các cô ấy; 咱=ta; 俺=tôi
+我自己=chính tôi; 你自己=chính cậu; 他自己=chính anh ta; 她自己=chính cô ấy
+爸爸=bố; 妈妈=mẹ; 父亲=cha; 母亲=mẹ; 爹=cha; 娘=mẹ; 哥哥=anh trai; 弟弟=em trai; 姐姐=chị gái; 妹妹=em gái; 妻子=vợ; 丈夫=chồng; 儿子=con trai; 女儿=con gái; 爷爷=ông nội; 奶奶=bà nội; 老婆=vợ; 老公=chồng
+孩子=đứa trẻ; 男人=người đàn ông; 女人=người phụ nữ; 男子=người đàn ông; 女子=cô gái; 少女=cô gái; 老人=ông lão; 老者=ông lão; 朋友=bạn; 敌人=kẻ thù; 声音=giọng nói; 力量=sức mạnh; 身影=bóng người; 事情=sự việc; 就=liền
+中年男子=người đàn ông trung niên; 中年男人=người đàn ông trung niên; 笑容=nụ cười; 家人=người nhà; 主人=chủ nhân
