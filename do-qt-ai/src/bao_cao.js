@@ -1,40 +1,32 @@
-function phanTramGiong(a, b) {
-    // tỉ lệ từ giống nhau theo thứ tự, không kể hoa thường và dấu câu
-    function tach(s) { return s.toLowerCase().replace(/[.,!?:;“”"'‘’…()\-]/g, " ").replace(/\s+/g, " ").replace(/^ | $/g, "").split(" "); }
-    var x = tach(a), y = tach(b), truoc = [], i, j;
-    x = x.slice(0, 200); y = y.slice(0, 200);
-    for (j = 0; j <= y.length; j++) truoc[j] = 0;
-    for (i = 1; i <= x.length; i++) {
-        var nay = [0];
-        for (j = 1; j <= y.length; j++) nay[j] = x[i - 1] === y[j - 1] ? truoc[j - 1] + 1 : Math.max(truoc[j], nay[j - 1]);
-        truoc = nay;
-    }
-    return Math.round(200 * truoc[y.length] / (x.length + y.length));
+// Lần dò 1 cho biết vBook chỉ giữ bản gốc của chương. Lần 2: xem hàm dịch có sẵn ra chữ giống QT AI tới đâu,
+// và tìm mã của QT AI trong tên truyện, tên chương đã dịch.
+function thu(ham) { try { return String(ham()); } catch (e) { return "lỗi: " + e; } }
+function dichCoSan(s, extra) {
+    return thu(function () { var q = Qt.translate(s, "vp", extra); return q ? q.translateText : "không có kết quả"; });
 }
 function baoCao(text) {
-    var ra = ["BẢN THỬ: VBOOK ĐANG GIỮ NHỮNG BẢN DỊCH NÀO"], info = null, i, k, c, ds, thay = false;
+    var ra = ["BẢN THỬ 2: HÀM DỊCH CÓ SẴN CÓ PHẢI LÀ QT AI KHÔNG"], info = null, i, k, d, chon = [];
     try { info = localBook.getInfo(); } catch (e) { ra.push("Lỗi đọc truyện: " + e); }
     if (!info) { ra.push("Không có truyện nào đang mở. Hãy mở từ một truyện."); return ra; }
-    ra.push("Chương đọc gần nhất: " + info.lastReadChapterIndex + " / " + info.totalChapter);
-    if (text) {
-        var t = timChuong(text, info, 5);
-        ra.push("Đoạn nhận vào: " + text.length + " chữ, " + dongCoChu(sachChu(text)).length + " dòng; khớp chương: " + (t ? t.viTri : "không thấy"));
+    ra.push("Các bản của tên truyện: " + thu(function () { return khoaCua(info.name || {}).join(", "); }));
+    ra.push("Các bản của tên chương: " + thu(function () {
+        var ds = localBook.getTableOfContent(), co = {}, n = 0;
+        for (var j = 0; j < ds.length; j++) for (var t in ds[j].title) { if (!co[t]) co[t] = 0; co[t]++; n++; }
+        var v = []; for (t in co) v.push(t + " (" + co[t] + ")");
+        return v.join(", ");
+    }));
+    if (!text) {
+        var c = layChuong(Number(info.lastReadChapterIndex) || 0);
+        text = c && c.raw ? sachChu(c.raw) : "";
     }
-    var vt = cacViTri(info, 2);
-    for (i = 0; i < vt.length; i++) {
-        c = layChuong(vt[i]);
-        if (!c) { ra.push("Chương " + vt[i] + ": vBook không giữ bản nào"); continue; }
-        ds = khoaCua(c);
-        ra.push("Chương " + vt[i] + ": " + ds.length + " bản");
-        var goc = c.raw ? dongCoChu(sachChu(c.raw)) : [], mau = goc.slice(0, 6).join("\n"), san = "";
-        if (mau) try { var q = Qt.translate(mau, "vp", { first_capitalize: true }); san = q ? String(q.translateText || "") : ""; } catch (e2) { }
-        for (k = 0; k < ds.length; k++) {
-            var d = dongCoChu(sachChu(c[ds[k]]));
-            if (ds[k] !== "raw") thay = true;
-            ra.push("- Khóa [" + ds[k] + "]: " + d.length + " dòng. " + (d[0] || "").substring(0, 40) + " … " + (d[1] || "").substring(0, 40));
-            if (ds[k] !== "raw" && san) ra.push("  Giống bản QT có sẵn: " + phanTramGiong(d.slice(0, 6).join(" "), san) + "%");
-        }
+    d = dongCoChu(sachChu(text));
+    // ưu tiên những dòng có đại từ, đủ dài để so
+    for (i = 0; i < d.length && chon.length < 6; i++) if (/[他她]/.test(d[i]) && d[i].length >= 12 && d[i].length <= 90) chon.push(d[i]);
+    for (i = 0; i < d.length && !chon.length; i++) if (d[i].length >= 12) chon.push(d[i]);
+    for (i = 0; i < chon.length; i++) {
+        ra.push("Câu " + (i + 1) + ": " + chon[i]);
+        ra.push("Dịch: " + dichCoSan(chon[i], { first_capitalize: true }));
     }
-    ra.push(thay ? "KẾT LUẬN: đọc được bản dịch đã lưu. Gửi con ảnh chụp trang này." : "KẾT LUẬN: chưa thấy bản dịch nào được lưu. Mở chương bằng QT AI, chờ dịch xong rồi thử lại.");
+    ra.push("Mở lại chương này bằng QT AI, tìm đúng các câu trên rồi gửi con cả trang này lẫn các câu đó.");
     return ra;
 }
