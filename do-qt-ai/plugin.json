@@ -2,7 +2,7 @@
   "metadata": {
     "name": "Dò bản QT AI",
     "author": "TruyenConvert",
-    "version": 2,
+    "version": 3,
     "source": "https://vbookapp.com",
     "description": "Chỉ để thử: cho biết vBook đang giữ những bản dịch nào của chương đang đọc. Không dịch, không gửi gì ra mạng.",
     "locale": "global",
