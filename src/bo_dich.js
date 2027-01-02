@@ -52,6 +52,7 @@ var LUONG_RIENG = {
 var CHUC = tapTu("长老 师兄 师弟 师姐 师妹 公子 小姐 先生 前辈 道友 大人 掌门 宗主 老师 教授 总裁 经理 哥 姐 叔 伯 爷 将军 元帅 陛下 殿下 丞相 大师 真人 仙子 圣女 圣子 城主 家主 族长 少爷 姑娘 夫人 老爷 队长 校长 主任 医生 警官 兄 嫂 师叔 师伯 师祖 老祖 太太 女士 同学 医师 大帝 大哥 大姐 二哥 王爷 掌柜 道长 师父 师傅 师尊");
 var HO = "王李张刘陈杨赵黄周吴徐孙胡朱高林何郭马罗梁宋郑谢韩唐冯于董萧程曹袁邓许傅沈曾彭吕苏卢蒋蔡贾丁魏薛叶阎余潘杜戴夏钟汪田任姜范方石姚谭廖邹熊金陆郝孔白崔康毛邱秦江史顾侯邵孟龙万段雷钱汤尹黎易常武乔贺赖龚文庞樊兰殷施陶洪翟安颜倪严牛温芦季俞章鲁葛伍韦申尤毕聂焦向柳邢岳齐梅莫庄辛管祝左涂谷祁时舒耿牟卜路詹关苗凌费纪靳盛童欧甄项曲成游阳裴席卫查屈鲍位覃霍翁隋植甘景薄单包司柏宁柯阮桂闵楚慕墨云风洛君";
 var HO_KEP = tapTu("慕容 欧阳 上官 司马 诸葛 东方 南宫 西门 皇甫 端木 独孤 令狐 轩辕 夏侯 公孙 长孙 宇文 司徒 尉迟 百里 东郭 北冥 纳兰 完颜 拓跋 澹台 钟离");
+var GOI_HO = { "哥": "anh", "姐": "chị", "叔": "chú", "叔叔": "chú", "姨": "dì", "阿姨": "dì", "小姐": "cô", "女士": "cô", "先生": "anh", "总": "tổng" };
 var RE_TO_CHUC = /[宗门派帮教阁府城国家族院楼殿宫谷山峰村镇县州省市校司部盟会堂寺庙洲域界岛]$/;
 var DONG_TU_NOI = /(说|道|讲|问|喊|叫|笑|骂|点头|摇头|招手|挥手|拱手|抱拳|行礼|低语|解释|发誓|微笑|开口|挥了挥手)$|^(说|讲|笑|喊|问|点头|摇头|点了点头|摇了摇头|招了招手)/;
 var DI_CHUYEN = { "走": "đi", "跑": "chạy", "飞": "bay", "冲": "lao", "看": "nhìn", "望": "nhìn", "扑": "nhào", "退": "lui", "奔": "chạy", "射": "bắn", "追": "đuổi", "游": "bơi", "爬": "bò", "砸": "nện", "抓": "chộp", "斩": "chém", "砍": "chém", "刺": "đâm", "杀": "giết", "轰": "oanh", "掠": "lướt", "赶": "chạy", "指": "chỉ", "落": "rơi", "倒": "ngã" };
@@ -114,7 +115,8 @@ function napNghia(kieu) {
         ds = DU_LIEU_DO_THI.split(";");
         for (i = 0; i < ds.length; i++) {
             j = ds[i].split("=");
-            NGHIA[j[0]] = [j[1], co(NGHIA, j[0]) ? NGHIA[j[0]][1] : "n"];
+            k = j[1].split("|");
+            NGHIA[j[0]] = [k[0], k[1] || (co(NGHIA, j[0]) ? NGHIA[j[0]][1] : "n")];
         }
     }
 }
@@ -245,11 +247,11 @@ function doanTen(src, tu, rieng) {
             var y = tu[i + j];
             if (!y || y.b - y.a !== 1 || y.a !== x.a + j) break;
             var c = src.charAt(y.a);
-            if (co(NGHIA, c) && !/[天水火山河花雪云风月石龙白红青长小大书信]/.test(c)) break;
+            if (co(NGHIA, c) && !/[天水火山河花雪云风月石龙白红青长小大书信雨晴]/.test(c)) break;
             k = src.substring(x.a, y.b);
             dem[k] = (dem[k] || 0) + 1;
             var s = src.charAt(y.b), t = src.charAt(x.a - 1);
-            if (!RE_HAN.test(t) && /[说道笑看点摇心的也却不一冷]/.test(s)) sau[k] = (sau[k] || 0) + 1;
+            if (!RE_HAN.test(t) && /[说道笑看点摇心的也却不一冷瞪皱站走坐拿放握低抬转伸叹推]/.test(s)) sau[k] = (sau[k] || 0) + 1;
         }
     }
     var re = /(?:名字叫|名叫|我叫|他叫|她叫|名为|叫做|叫作)([\u4e00-\u9fff]{2,4})(?=[^\u4e00-\u9fff]|$)/g, mm;
@@ -258,8 +260,17 @@ function doanTen(src, tu, rieng) {
         k = src.substring(tu[i].a, tu[i].b);
         if (co(HO_KEP, k) && tu[i + 1].a === tu[i].b && tu[i + 1].b - tu[i + 1].a === 1 && !co(NGHIA, src.charAt(tu[i + 1].a))) { k = src.substring(tu[i].a, tu[i + 1].b); dem[k] = 9; sau[k] = 1; }
     }
+    // 林小雨: họ + 小/晓 + một chữ, từ điển hay tách 小雨 thành từ riêng
+    for (i = 0; i + 1 < tu.length; i++) {
+        x = tu[i]; j = tu[i + 1];
+        if (x.b - x.a !== 1 || j.b - j.a !== 2 || j.a !== x.b || HO.indexOf(src.charAt(x.a)) < 0 || !/[小晓]/.test(src.charAt(j.a)) || co(NGHIA, src.charAt(x.a))) continue;
+        if (/[小晓][时孩心子姐伙组区学声说]/.test(src.substring(j.a, j.b))) continue;
+        k = src.substring(x.a, j.b); dem[k] = 9; sau[k] = 1;
+    }
     var ten = [];
     for (k in dem) {
+        // 白灵儿: tên ba chữ kết bằng 儿
+        if (k.length === 2 && src.indexOf(k + "儿") >= 0 && src.split(k).length === src.split(k + "儿").length) { ten.push(k + "儿"); continue; }
         if (!co(dem, k) || co(rieng, k)) continue;
         if (k.length === 2) {
             var dai = false;
@@ -909,7 +920,12 @@ function loaiCum(w) {
     return "vad".indexOf(cuoi) >= 0 ? cuoi : "n";
 }
 
-function dichVan(goc, kieu, rieng) {
+// nho: {c, h, g} điểm loại truyện và giới của tên, cộng dồn cả truyện; goiY: tên, thể loại truyện
+function dichVan(goc, kieu, rieng, nho, goiY) {
+    nho = nho || { c: 0, h: 0, g: {} };
+    var han = kieu === "do-thi-han";
+    if (han) kieu = "do-thi";
+    if (kieu !== "do-thi" && kieu !== "tien-hiep") kieu = nhanLoai(goc, nho, goiY);
     napTu(); napNghia(kieu);
     rieng = rieng || {};
     rieng._co = false;
@@ -966,6 +982,34 @@ function dichVan(goc, kieu, rieng) {
             p = cuoiV + 1;
         }
     }
+    if (kieu === "do-thi") {
+        // 王哥, 张阿姨, 秦小姐: gộp họ với cách gọi để ra "anh Vương", "dì Trương", "cô Tần"
+        for (i = 0; i + 1 < tu.length; i++) {
+            x = tu[i]; w = src.substring(tu[i + 1].a, tu[i + 1].b);
+            if (x.b - x.a === 1 && tu[i + 1].a === x.b && co(GOI_HO, w) && HO.indexOf(src.charAt(x.a)) >= 0 && !/[向时成方任单和于]/.test(src.charAt(x.a))) {
+                for (j = 0; j < khuc.length; j++) for (m = 0; ranh[j] && m + 1 < ranh[j].length; m++)
+                    if (ranh[j][m].a === x.a) ranh[j].splice(m, 2, { a: x.a, b: tu[i + 1].b });
+                tu.splice(i, 2, { a: x.a, b: tu[i + 1].b });
+            }
+        }
+    }
+    // chọn xưng hô theo người nói, người nghe; từ người đọc tự sửa vẫn được ưu tiên
+    var nguoi = {};
+    for (w in ten) if (co(ten, w) && !/^.[父母]$/.test(w)) nguoi[w] = true;
+    for (i = 0; i < tu.length; i++) {
+        x = tu[i]; w = src.substring(x.a, x.b);
+        if (w.length < 2 || w.length > 4 || co(nguoi, w) || co(NGUOI, w) || /[父母发色天]$/.test(w) || RE_TO_CHUC.test(w) && !/[峰山]$/.test(w)) continue;
+        var dn = nghiaDoan[x.a + "-" + x.b], tn = traTu(w);
+        if (HO.indexOf(w.charAt(0)) < 0 && !co(HO_KEP, w.substring(0, 2))) continue;
+        if (co(rieng, w) ? rieng[w][1] === "N" : !co(NGHIA, w) && (dn && (dn.k === 2 || /^[A-ZÀ-Ỹ]\S* [A-ZÀ-Ỹ]\S*( [A-ZÀ-Ỹ]\S*)?$/.test(dn.v)) && (!tn || tn[0] === "N") || tn && tn[0] === "N")) nguoi[w] = true;
+    }
+    var XH = chonXungHo(src, nguoi, nho.g, kieu === "do-thi", han);
+    function daiTu(w, a) {
+        // cả chữ là đại từ, hoặc đại từ nằm trong "chính mình"
+        if (!co(XH, a)) return "";
+        if (/^(你|妳|您|我|俺|他|她|你们|您们|我们)$/.test(w)) return XH[a];
+        return /^[你我他她]自己$/.test(w) ? "chính " + XH[a] : "";
+    }
     var HV_RIENG = {};
     function hanViet(w) {
         if (!co(HV_RIENG, w)) { var h = Qt.translate(w, "hv", {}); HV_RIENG[w] = h ? String(h.translateText || "").toLowerCase() : ""; }
@@ -975,6 +1019,11 @@ function dichVan(goc, kieu, rieng) {
         var w = src.substring(a, b), t, d, n, v, k = 1, p;
         if (co(rieng, w)) { n = la(w, rieng[w][0], rieng[w][1] || (traTu(w) || ["n"])[0], a, b); n.k = 2; return n; }
         d = nghiaDoan[a + "-" + b];
+        if (kieu === "do-thi" && w.length > 1 && co(GOI_HO, w.substring(1)) && HO.indexOf(w.charAt(0)) >= 0) {
+            n = la(w, GOI_HO[w.substring(1)] + " " + hoaMoiTieng(hanViet(w.charAt(0))), "N", a, b); n.k = 2; return n;
+        }
+        v = daiTu(w, a);
+        if (v) return la(w, v, "r", a, b);
         if (co(NGHIA, w)) return la(w, NGHIA[w][0], NGHIA[w][1], a, b);
         v = b - a > 1 ? soTiengViet(w) : "";
         if (v) return la(w, v, "m", a, b);

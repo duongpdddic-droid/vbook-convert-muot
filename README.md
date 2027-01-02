@@ -1,6 +1,6 @@
 # Convert mượt
 
-Tiện ích dịch cho app đọc truyện vBook: dịch convert Trung sang Việt ngay trên máy, không cần mạng, không dùng AI. Nghĩa của từ lấy từ bộ từ điển có sẵn trong vBook; tiện ích tách từ lại, chọn nghĩa và đảo trật tự câu.
+Tiện ích dịch cho app đọc truyện vBook: dịch convert Trung sang Việt ngay trên máy, không cần mạng, không dùng AI. Nghĩa của từ lấy từ bộ từ điển có sẵn trong vBook; tiện ích tách từ lại, chọn nghĩa, đảo trật tự câu và chọn xưng hô.
 
 ## Cài
 
@@ -11,9 +11,16 @@ Tiện ích dịch cho app đọc truyện vBook: dịch convert Trung sang Vi�
    ```
 
 2. Quay lại trang Phần mở rộng, tìm **Convert mượt** và bấm cài.
-3. Ở cài đặt dịch, chọn ngôn ngữ dịch tiếng Việt, nguồn dịch **Convert mượt**, kiểu **Tiên hiệp, cổ trang** hoặc **Đô thị, hiện đại**.
+3. Ở cài đặt dịch, chọn ngôn ngữ dịch tiếng Việt, nguồn dịch **Convert mượt**, kiểu **Tự nhận loại truyện**. Nhận sai thì chọn tay **Tiên hiệp, cổ trang**, **Đô thị, hiện đại** hoặc **Đô thị, lời kể gọi hắn**.
 
 vBook phải có sẵn từ điển trong phần **Quick translate** (VietPhrase, Phiên âm, Pronouns). Nếu màn đọc tô sai cụm khi bấm vào chữ, tắt **Bấm vào cụm từ để tra và sửa** trong trang tiện ích.
+
+## Xưng hô
+
+- Truyện cổ: ta, ngươi, hắn, nàng; với cha mẹ, sư phụ là con và người; vợ chồng là chàng, nàng, thiếp.
+- Truyện hiện đại: lời kể là anh, cô; lời thoại chọn tôi, anh, cô, em, con, cháu… theo tiếng gọi trong câu, người nói và người nghe.
+- Không đủ căn cứ thì dùng tôi, cậu. Hay thiếu căn cứ: thoại ba người trở lên, tên không rõ nam nữ, "chúng ta" hay "chúng tôi", đôi yêu nhau không có tiếng gọi thân mật (ra tôi, cô).
+- Giới của nhân vật và loại truyện được nhớ trên máy theo từng truyện.
 
 ## Tình trạng
 

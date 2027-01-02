@@ -4,3 +4,7 @@
 爸爸=bố; 妈妈=mẹ; 父亲=cha; 母亲=mẹ; 爹=cha; 娘=mẹ; 哥哥=anh trai; 弟弟=em trai; 姐姐=chị gái; 妹妹=em gái; 妻子=vợ; 丈夫=chồng; 儿子=con trai; 女儿=con gái; 爷爷=ông nội; 奶奶=bà nội; 老婆=vợ; 老公=chồng
 孩子=đứa trẻ; 男人=người đàn ông; 女人=người phụ nữ; 男子=người đàn ông; 女子=cô gái; 少女=cô gái; 老人=ông lão; 老者=ông lão; 朋友=bạn; 敌人=kẻ thù; 声音=giọng nói; 力量=sức mạnh; 身影=bóng người; 事情=sự việc; 就=liền
 中年男子=người đàn ông trung niên; 中年男人=người đàn ông trung niên; 笑容=nụ cười; 家人=người nhà; 主人=chủ nhân
+# Cách gọi trong nhà, ngoài phố
+爸=bố|k; 妈=mẹ|k; 老爸=bố|k; 老妈=mẹ|k; 爸妈=bố mẹ|k; 哥=anh|k; 姐=chị|k; 大哥=anh|k; 大姐=chị|k; 二哥=anh hai|k; 二姐=chị hai|k; 表哥=anh họ|k; 表姐=chị họ|k; 学长=đàn anh|k; 学姐=đàn chị|k; 学弟=đàn em|k; 学妹=đàn em|k; 叔叔=chú|k; 大叔=ông chú|k; 阿姨=dì|k; 伯伯=bác|k; 伯父=bác trai|k; 伯母=bác gái|k; 舅舅=cậu|k; 姑姑=cô|k; 外公=ông ngoại|k; 外婆=bà ngoại|k; 姥姥=bà ngoại|k; 姥爷=ông ngoại|k
+美女=người đẹp; 帅哥=anh đẹp trai; 老板=ông chủ; 医生=bác sĩ; 护士=y tá; 男朋友=bạn trai|k; 女朋友=bạn gái|k; 男友=bạn trai|k; 女友=bạn gái|k; 同学=bạn học; 同学们=các bạn học; 教室=lớp học; 妹子=cô em
+警官=cảnh sát; 警察局=đồn cảnh sát; 爷爷=ông nội; 孙子=cháu trai; 小孙子=cháu trai nhỏ; 孙女=cháu gái; 助理=trợ lý; 车停=xe dừng; 停车=đỗ xe; 小弟=đàn em; 哥们=anh em; 视频=video; 孩子他爸=bố nó; 孩子他妈=mẹ nó; 飞机=máy bay; 电视=ti vi; 手机=điện thoại; 电脑=máy tính

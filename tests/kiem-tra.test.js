@@ -24,7 +24,18 @@ const CAU = {
 };
 for (const [c, d] of Object.entries(CAU)) test(c, () => assert.equal(dich(c), d));
 
-test("kiểu đô thị đổi xưng hô", () => assert.equal(dich("我不知道他在哪里。", "do-thi"), "Tôi không biết anh ta ở nơi nào."));
+test("kiểu đô thị đổi xưng hô", () => assert.equal(dich("我不知道他在哪里。", "do-thi"), "Tôi không biết anh ở nơi nào."));
+// Xưng hô: mỗi đoạn tự nhận loại truyện, không chọn kiểu
+const coChu = (s, ds) => { const v = dich(s); for (const d of ds) assert.ok(v.includes(d), d + " không có trong: " + v); };
+test("truyện cổ giữ ta, ngươi, hắn, nàng", () => coChu("少女拔出长剑，她冷冷地说道：“你是谁？”\n“我是谁不重要。”黑衣人说，他笑了。", ["nàng", "“Ngươi là ai", "“Ta ", "hắn cười"]));
+test("truyện hiện đại: nam gọi nữ là cô, nữ gọi nam là anh", () => coChu("陈宇走进办公室，他放下手机。秦雪看着陈宇。\n“你怎么在这里？”他对秦雪问道。\n“我等你。”她说。", ["Sao cô", "chờ anh", "Tôi "]));
+test("con gọi mẹ, mẹ gọi con", () => coChu("“妈，我回来了。”陈浩放下手机。\n母亲说道：“你吃饭了吗？”", ["Mẹ, con ", "“Con "]));
+test("chọn tay thắng tự nhận", () => { assert.match(dich("他放下手机。", "tien-hiep"), /^Hắn /); assert.match(dich("他拔出长剑。", "do-thi"), /^Anh /); assert.match(dich("他放下手机。", "do-thi-han"), /^Hắn /); });
+test("chương mập mờ theo loại của cả truyện", () => {
+  const kho = {}, u = napTienIch(DIST, Qt, { localBook: { getInfo: () => ({ id: 7, name: { raw: "x" } }), getNames: () => ({}), getQtNames: () => ({}), getQtVietPhrases: () => ({}) }, localStorage: { getItem: k => kho[k] || null, setItem: (k, v) => { kho[k] = v; } } });
+  const d = s => u.execute(s, "zh", "vi", "chapterContent", "", "tu-dong").data.text;
+  assert.match(d("他走了。"), /^Hắn /); d("公司的电梯里，手机响了，总裁接了电话。"); assert.match(d("他走了。"), /^Anh /);
+});
 test("tiêu đề chương", () => assert.equal(dich("第三百二十一回", "", "tableOfContent"), "Hồi 321"));
 test("giữ số dòng", () => assert.equal(dich("他走了。\n\n我也走。").split("\n").length, 3));
 test("tên người chưa có trong từ điển được viết hoa", () => assert.match(dich("楚枫看着我。楚枫笑了。"), /^Sở Phong nhìn ta\. Sở Phong cười/));

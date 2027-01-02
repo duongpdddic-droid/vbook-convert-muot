@@ -9,10 +9,10 @@
       "name": "Convert mượt",
       "author": "TruyenConvert",
       "path": "https://raw.githubusercontent.com/duongpdddic-droid/vbook-convert-muot/main/plugin.zip",
-      "version": 1,
+      "version": 2,
       "source": "https://vbookapp.com",
       "icon": "https://raw.githubusercontent.com/duongpdddic-droid/vbook-convert-muot/main/icon.png",
-      "description": "Dịch convert Trung sang Việt ngay trên máy: tách từ lại, chọn nghĩa và đảo trật tự câu, dùng từ điển có sẵn trong vBook. Không cần mạng, không dùng AI.",
+      "description": "Dịch convert Trung sang Việt ngay trên máy: tách từ lại, chọn nghĩa, đảo trật tự câu, chọn xưng hô theo người nói, dùng từ điển có sẵn trong vBook. Không cần mạng, không dùng AI.",
       "type": "translate",
       "locale": "global"
     }

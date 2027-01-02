@@ -1,5 +1,6 @@
 load("du_lieu.js");
 load("bo_dich.js");
+load("xung_ho.js");
 
 function tuRieng() {
     // Từ người đọc sửa riêng cho truyện đang đọc luôn được ưu tiên.
@@ -15,6 +16,30 @@ function tuRieng() {
     try { gom(localBook.getNames(), "N"); } catch (e2) { }
     try { gom(localBook.getQtNames(), "N"); } catch (e3) { }
     return ra;
+}
+
+// Điều đã biết về truyện đang đọc (cổ đại hay hiện đại, ai là nam ai là nữ), giữ trên máy để các chương khớp nhau.
+function docNho() {
+    var r = { c: 0, h: 0, g: {}, khoa: "", goiY: "" };
+    try {
+        var b = localBook.getInfo();
+        if (!b) return r;
+        r.khoa = "xh_" + String(b.id);
+        try { r.goiY = JSON.stringify([b.name, b.description]); } catch (e0) { }
+        var s = localStorage.getItem(r.khoa);
+        if (s) { var o = JSON.parse(String(s)); r.c = Number(o.c) || 0; r.h = Number(o.h) || 0; r.g = o.g || {}; }
+    } catch (e) { }
+    return r;
+}
+function ghiNhoTruyen(r) {
+    if (!r.khoa) return;
+    try {
+        var ds = [], g = {}, k;
+        for (k in r.g) if (co(r.g, k)) ds.push(k);
+        ds.sort(function (a, b) { return r.g[b][0] + r.g[b][1] - r.g[a][0] - r.g[a][1]; });
+        for (k = 0; k < ds.length && k < 60; k++) g[ds[k]] = r.g[ds[k]];
+        localStorage.setItem(r.khoa, JSON.stringify({ c: Math.round(r.c * 10) / 10, h: Math.round(r.h * 10) / 10, g: g }), true);
+    } catch (e) { }
 }
 
 function dichSan(text, source) {
@@ -34,7 +59,9 @@ function execute(text, from, to, source, model, style) {
     }
     var kq = null;
     try {
-        kq = dichVan(text, String(style || "tien-hiep"), tuRieng());
+        var nho = docNho();
+        kq = dichVan(text, String(style || "tu-dong"), tuRieng(), nho, nho.goiY);
+        if (source === "chapterContent") ghiNhoTruyen(nho);
     } catch (e) {
         Log.log("Lỗi bộ dịch, dùng cách dịch có sẵn: " + e);
     }

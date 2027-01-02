@@ -45,3 +45,5 @@
 你好=xin chào|i; 大家好=chào mọi người|i
 写给=viết cho|v; 好处=chỗ tốt|n; 坏处=chỗ xấu|n; 为徒=làm đồ đệ|v; 任何=bất kỳ|m; 任何人=bất kỳ ai|r; 任何事=bất cứ chuyện gì|r; 有关=có liên quan|v; 无关=không liên quan|v; 破庙=miếu hoang|n; 破=phá|v; 一句话=một câu nói|n; 这句话=câu nói này|n; 那句话=câu nói kia|n; 夜深了=đêm đã khuya|i; 灌=tràn|v; 灌了进来=tràn vào|v; 临死前=trước khi chết|t; 隐藏=ẩn giấu|v; 帮助=giúp đỡ|v
 随从=tùy tùng|n; 摇着头=lắc đầu|v; 银子=bạc|n; 闭着=nhắm|v; 放手=buông tay|v; 救命=cứu mạng|v
+## tự xưng và cách gọi trong truyện cổ
+妳=ngươi|r; 本座=bổn tọa|r; 老夫=lão phu|r; 老朽=lão hủ|r; 朕=trẫm|r; 寡人=quả nhân|r; 孤王=cô vương|r; 在下=tại hạ|r; 晚辈=vãn bối|r; 妾身=thiếp thân|r; 臣妾=thần thiếp|r; 奴婢=nô tỳ|r; 奴家=nô gia|r; 贫道=bần đạo|r; 贫僧=bần tăng|r; 老衲=lão nạp|r; 本王=bổn vương|r; 本宫=bổn cung|r; 本尊=bản tôn|r; 本公子=bổn công tử|r; 本少爷=bổn thiếu gia|r; 本小姐=bổn tiểu thư|r; 哀家=ai gia|r; 微臣=vi thần|r; 末将=mạt tướng|r; 卑职=ty chức|r; 属下=thuộc hạ|r; 草民=thảo dân|r; 民女=dân nữ|r; 小女子=tiểu nữ tử|r; 老子=lão tử|r; 阁下=các hạ|r; 兄台=huynh đài|r; 诸位=chư vị|r; 各位=các vị|r; 尔等=các ngươi|r; 汝等=các ngươi|r
