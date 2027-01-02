@@ -15,6 +15,17 @@
       "description": "Dịch convert Trung sang Việt ngay trên máy: tách từ lại, chọn nghĩa, đảo trật tự câu, chọn xưng hô theo người nói, dùng từ điển có sẵn trong vBook. Không cần mạng, không dùng AI.",
       "type": "translate",
       "locale": "global"
+    },
+    {
+      "name": "Dò bản QT AI",
+      "author": "TruyenConvert",
+      "path": "https://raw.githubusercontent.com/duongpdddic-droid/vbook-convert-muot/main/do-qt-ai/plugin.zip",
+      "version": 1,
+      "source": "https://vbookapp.com",
+      "icon": "https://raw.githubusercontent.com/duongpdddic-droid/vbook-convert-muot/main/icon.png",
+      "description": "Chỉ để thử: cho biết vBook đang giữ những bản dịch nào của chương đang đọc. Không dịch, không gửi gì ra mạng.",
+      "type": "translate",
+      "locale": "global"
     }
   ]
 }

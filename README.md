@@ -35,6 +35,10 @@ node --test tests/*.test.js   # kiểm thử
 
 Nén nội dung `dist/` thành `plugin.zip`. Ra bản mới thì tăng `version` ở cả `tien-ich/plugin.json` và `plugin.json`.
 
+## Dò bản QT AI
+
+`do-qt-ai/` là tiện ích chỉ để thử: hiện các bản dịch vBook đang giữ của chương đang đọc. Không dịch, không gọi mạng.
+
 ## Nguồn
 
 - `du-lieu/tu-loai.txt` rút gọn từ `dict.txt` của [jieba](https://github.com/fxsjy/jieba), giấy phép MIT, xem `GIAY-PHEP-JIEBA.txt`.

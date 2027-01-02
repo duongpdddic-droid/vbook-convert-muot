@@ -1,0 +1,30 @@
+{
+  "metadata": {
+    "name": "Dò bản QT AI",
+    "author": "TruyenConvert",
+    "version": 1,
+    "source": "https://vbookapp.com",
+    "description": "Chỉ để thử: cho biết vBook đang giữ những bản dịch nào của chương đang đọc. Không dịch, không gửi gì ra mạng.",
+    "locale": "global",
+    "regexp": "",
+    "type": "translate",
+    "nsfw": false,
+    "encrypt": false
+  },
+  "script": {
+    "language": "language.js",
+    "translate": "translate.js"
+  },
+  "config": {
+    "support_auto_detect": true,
+    "max_line": 5000,
+    "max_length": 200000
+  },
+  "actions": {
+    "xem": {
+      "name": "Xem các bản dịch đang có",
+      "description": "Mở từ một truyện đã đọc bằng QT AI",
+      "script": "xem.js"
+    }
+  }
+}
